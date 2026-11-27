@@ -70,20 +70,20 @@ export function TradingDashboard({ user }: { user?: { name: string | null; email
   return (
     <main className={theme === "light" ? "theme-light" : ""}>
       <div className="min-h-screen bg-[#080d18] text-[#f5f7fa]">
-        <header className="h-[68px] border-b border-[#202b3d] bg-[#0d1422] px-3 md:px-6">
+        <header className="sticky top-0 z-30 h-16 border-b border-[#202b3d] bg-[#0d1422]/95 px-3 backdrop-blur md:h-[68px] md:px-6">
           <div className="mx-auto flex h-full max-w-[1600px] items-center gap-2 md:gap-4">
-            <BrandLogo />
+            <BrandLogo className="dashboard-brand" labelClassName="max-[380px]:hidden" />
             <div className="ml-auto hidden items-center rounded-md border border-[#27344a] p-1 sm:flex">
               <button onClick={() => { setMode("real"); setNotice("Real mode is unavailable; this release supports demo trading only"); }} className={mode === "real" ? "mode-active" : "mode-button"}>Real</button>
               <button onClick={() => { setMode("demo"); setNotice("Demo mode active — simulated funds only"); }} className={mode === "demo" ? "mode-active" : "mode-button"}>Demo</button>
             </div>
-            <button className="icon-button" aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button>
+            <button className="icon-button dashboard-theme-button" aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button>
             <button onClick={() => setModal("guide")} className="hidden text-sm text-[#aab5c5] hover:text-white md:block">How to Trade</button>
-            {user ? <><Link href="/account" className="auth-button auth-login">{user.name || "Account"}</Link><form action={signOutAction}><button className="auth-button auth-register">Sign out</button></form></> : <><Link href="/login" className="auth-button auth-login">Login</Link><Link href="/register" className="auth-button auth-register">Register</Link></>}
+            {user ? <><Link href="/account" className="auth-button auth-login !inline-flex">{user.name || "Account"}</Link><form action={signOutAction}><button className="auth-button auth-register">Sign out</button></form></> : <><Link href="/login" className="auth-button auth-login !inline-flex">Login</Link><Link href="/register" className="auth-button auth-register">Register</Link></>}
           </div>
         </header>
 
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 xl:h-[calc(100dvh-68px)] xl:grid-cols-[minmax(0,1fr)_320px_300px]">
+        <div className="mx-auto grid max-w-[1600px] grid-cols-1 pb-[calc(4rem+env(safe-area-inset-bottom))] xl:h-[calc(100dvh-68px)] xl:grid-cols-[minmax(0,1fr)_320px_300px] xl:pb-0">
           <section className="flex min-w-0 flex-col border-r border-[#202b3d] xl:min-h-0">
             <div className="flex h-[76px] items-center justify-between border-b border-[#202b3d] bg-[#101827] px-4 md:px-5">
               <div>
@@ -95,16 +95,16 @@ export function TradingDashboard({ user }: { user?: { name: string | null; email
               </button>
             </div>
 
-            <div className="relative h-[clamp(360px,58vh,560px)] min-h-0 bg-[#0b1424] xl:flex-1">
-              <div className="absolute left-4 top-4 z-10 rounded-md border border-[#263246] bg-[#101827]/90 px-3 py-2">
+            <div className="relative h-[clamp(280px,48svh,440px)] min-h-0 overflow-hidden bg-[#0b1424] sm:h-[clamp(340px,58vh,520px)] xl:h-auto xl:flex-1">
+              <div className="absolute left-2 top-2 z-10 rounded-md border border-[#263246] bg-[#101827]/90 px-2 py-1.5 sm:left-4 sm:top-4 sm:px-3 sm:py-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[#8290a3]">{symbol}</div>
                 <div className="mt-1 font-mono text-sm font-bold text-emerald-400">{livePrice}</div>
               </div>
-              <div className="absolute right-4 top-4 z-10 rounded-md border border-[#263246] bg-[#101827]/90 p-1">
+              <div className="absolute right-2 top-2 z-10 rounded-md border border-[#263246] bg-[#101827]/90 p-1 sm:right-4 sm:top-4">
                 {(["1m", "5m", "15m"] as const).map((interval) => <button key={interval} aria-pressed={chartInterval === interval} className={`h-7 rounded px-2 text-[10px] ${chartInterval === interval ? "bg-[#263246] text-white" : "text-[#8290a3]"}`} onClick={() => { setChartInterval(interval); setNotice(`${interval} simulated candles selected`); }}>{interval}</button>)}
               </div>
               <MarketChart symbol={symbol} interval={chartInterval} />
-              <div className="absolute bottom-3 left-4 rounded-md bg-[#101827]/80 px-2 py-1 text-[9px] text-[#8290a3]">SIMULATED DATA • NOT A LIVE MARKET FEED</div>
+              <div className="absolute bottom-2 left-2 rounded-md bg-[#101827]/80 px-2 py-1 text-[8px] text-[#8290a3] sm:bottom-3 sm:left-4 sm:text-[9px]">SIMULATED DATA • NOT A LIVE MARKET FEED</div>
             </div>
           </section>
 
@@ -114,7 +114,7 @@ export function TradingDashboard({ user }: { user?: { name: string | null; email
                 <button onClick={() => setSide("BUY")} className={side === "BUY" ? "buy-button active-action" : "buy-button"}>BUY</button>
                 <button onClick={() => setSide("SELL")} className={side === "SELL" ? "sell-button active-action" : "sell-button"}>SELL</button>
               </div>
-              <div className="mt-3 grid gap-3 md:grid-cols-[minmax(220px,1fr)_auto] xl:grid-cols-1">
+              <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-[minmax(220px,1fr)_auto] xl:grid-cols-1">
                 <div>
                   <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#8290a3]">Trade amount</div>
                   <div className="flex items-center rounded-md border border-[#27344a] bg-[#151f30]">
@@ -156,15 +156,15 @@ export function TradingDashboard({ user }: { user?: { name: string | null; email
           </aside>
         </div>
 
-        {tab !== "trade" && <div className="fixed bottom-16 left-0 right-0 z-20 max-h-[52vh] overflow-y-auto border-t border-[#263246] bg-[#0d1422] p-4 lg:hidden"><div className="mx-auto max-w-md">{tab === "chat" && <ChatPanel messages={messages} message={message} setMessage={setMessage} sendMessage={sendMessage} />}{tab === "top" && <TopPanel symbol={symbol} setSymbol={setSymbol} />}{tab === "wallet" && <WalletPanel balance={balance} />}</div></div>}
+        {tab !== "trade" && <section aria-label={`${tab} panel`} className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 right-0 z-20 max-h-[min(52dvh,440px)] overflow-y-auto border-t border-[#263246] bg-[#0d1422] p-4 shadow-[0_-16px_40px_rgba(0,0,0,.3)] xl:hidden"><div className="mx-auto max-w-md"><div className="mb-1 flex justify-end"><button type="button" aria-label="Close panel" onClick={() => setTab("trade")} className="grid size-10 place-items-center rounded-lg border border-[#263246] bg-[#151f30] text-[#aab5c5] hover:text-white"><X size={18}/></button></div>{tab === "chat" && <ChatPanel messages={messages} message={message} setMessage={setMessage} sendMessage={sendMessage} />}{tab === "top" && <TopPanel symbol={symbol} setSymbol={setSymbol} />}{tab === "wallet" && <WalletPanel balance={balance} />}</div></section>}
 
-        <nav className="fixed bottom-0 left-0 right-0 z-30 grid h-16 grid-cols-4 border-t border-[#263246] bg-[#0d1422] lg:hidden">
+        <nav className="fixed bottom-0 left-0 right-0 z-30 grid h-[calc(4rem+env(safe-area-inset-bottom))] grid-cols-4 border-t border-[#263246] bg-[#0d1422] pb-[env(safe-area-inset-bottom)] xl:hidden">
           {([ ["trade","Trade",BarChart3], ["chat","Chat",MessageCircle], ["top","Top",Trophy], ["wallet","Wallet",WalletCards] ] as const).map(([name,label,Icon]) => <button key={name} onClick={() => { setTab(name); setNotice(`${label} panel selected`); }} className={`flex flex-col items-center justify-center gap-1 text-[10px] ${tab === name ? "text-emerald-400" : "text-[#8290a3]"}`}><Icon size={18}/>{label}</button>)}
         </nav>
 
         <div className="fixed bottom-20 left-1/2 z-40 -translate-x-1/2 lg:bottom-5" role="status"><div className="max-w-[calc(100vw-32px)] rounded-md border border-[#263246] bg-[#151f30] px-3 py-2 text-center text-[11px] text-[#cbd4df] shadow-xl">{notice}</div></div>
 
-        {modal && <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" onMouseDown={() => setModal(null)}><div className="w-full max-w-sm rounded-xl border border-[#263246] bg-[#101827] p-5 shadow-2xl" onMouseDown={(event) => event.stopPropagation()}><div className="mb-5 flex items-center justify-between"><h2 className="font-bold">How to Trade</h2><button aria-label="Close dialog" onClick={() => setModal(null)}><X size={18}/></button></div><p className="text-sm leading-7 text-[#aab5c5]">Choose BUY or SELL, set a simulated stake and duration, then place the trade. This interface does not execute real orders or use live market feeds.</p></div></div>}
+        {modal && <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/70 p-4" onClick={() => setModal(null)} onKeyDown={(event) => { if (event.key === "Escape") setModal(null); }}><section role="dialog" aria-modal="true" aria-labelledby="trade-guide-title" className="my-auto w-full max-w-sm rounded-xl border border-[#263246] bg-[#101827] p-5 shadow-2xl" onClick={(event) => event.stopPropagation()}><div className="mb-4 flex items-center justify-between"><h2 id="trade-guide-title" className="font-bold">How to Trade</h2><button type="button" aria-label="Close dialog" onClick={() => setModal(null)} className="grid size-10 place-items-center rounded-lg border border-[#263246] bg-[#151f30] text-[#aab5c5] hover:text-white"><X size={18}/></button></div><p className="text-sm leading-7 text-[#aab5c5]">Choose BUY or SELL, set a simulated stake and duration, then place the trade. This interface does not execute real orders or use live market feeds.</p></section></div>}
       </div>
     </main>
   );

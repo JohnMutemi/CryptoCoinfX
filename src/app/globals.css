@@ -178,6 +178,35 @@ button { cursor: pointer; }
 .theme-light svg, .theme-light img { filter: invert(1) hue-rotate(185deg); }
 
 @media (max-width: 639px) {
-  .auth-login { display: none; }
-  .auth-register { height: 34px; padding: 0 10px; }
+  .dashboard-brand {
+    flex-shrink: 0;
+    gap: 7px;
+  }
+  .dashboard-brand > span {
+    font-size: 13px;
+  }
+  .dashboard-theme-button {
+    flex-shrink: 0;
+    height: 34px;
+    width: 34px;
+  }
+  .auth-button {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard-brand > span {
+    display: none;
+  }
+  .dashboard-brand > div {
+    height: 30px;
+    width: 30px;
+  }
+  .auth-button {
+    padding: 0 7px;
+    font-size: 10px;
+  }
 }
